@@ -36,6 +36,7 @@ func TestPublicMetadataContract(t *testing.T) {
 		pattern.Flags().String() != "dgimsuy" ||
 		pattern.CaptureCount() != 1 ||
 		pattern.CaptureNames()["name"] != 1 ||
+		len(pattern.CaptureNameIndices()["name"]) == 0 ||
 		pattern.CaptureNameIndices()["name"][0] != 1 {
 		t.Fatalf("Pattern metadata is incomplete: %#v", pattern)
 	}

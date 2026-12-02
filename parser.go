@@ -138,6 +138,9 @@ func scanCaptureMetadata(tokens []Token, unicodeSets bool) (int, bool) {
 					named = true
 				}
 			}
+		case TokenCharacter, TokenEscape, TokenAlternation, TokenDot, TokenCaret, TokenDollar, TokenRightParen,
+			TokenLeftBrace, TokenRightBrace, TokenStar, TokenPlus, TokenQuestion, TokenComma, TokenEOF:
+			// Other values need no handling here.
 		}
 	}
 	return captures, named
@@ -287,6 +290,8 @@ func (p *parser) atom(depth uint64) (Node, error) {
 		return Node{}, p.syntax(SyntaxUnexpectedToken, token.span, "unexpected token")
 	case TokenLeftBracket:
 		return p.characterClass(depth)
+	case TokenAlternation, TokenEOF:
+		fallthrough
 	default:
 		return Node{}, p.syntax(SyntaxUnexpectedToken, token.span, "unexpected token")
 	}
@@ -1403,6 +1408,9 @@ func (p *parser) quantifier() (int, int, int, bool, error) {
 		return 0, 1, token.span.End, true, nil
 	case TokenLeftBrace:
 		return p.bracedQuantifier()
+	case TokenCharacter, TokenEscape, TokenAlternation, TokenDot, TokenCaret, TokenDollar, TokenLeftParen,
+		TokenRightParen, TokenLeftBracket, TokenRightBracket, TokenRightBrace, TokenComma, TokenEOF:
+		fallthrough
 	default:
 		return 0, 0, 0, false, nil
 	}

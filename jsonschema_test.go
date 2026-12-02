@@ -100,9 +100,12 @@ func TestJSONSchemaPatternProgramCannotBeMutatedThroughAccessor(t *testing.T) {
 		t.Fatalf("CompileJSONSchemaPattern() error = %v", err)
 	}
 	names := pattern.Program().CaptureNameIndices()
+	if len(names["word"]) == 0 {
+		t.Fatal("CaptureNameIndices() has no word capture")
+	}
 	names["word"][0] = 99
 
-	if got := pattern.Program().CaptureNameIndices()["word"][0]; got != 1 {
-		t.Fatalf("capture index = %d, want immutable value 1", got)
+	if fresh := pattern.Program().CaptureNameIndices()["word"]; len(fresh) == 0 || fresh[0] != 1 {
+		t.Fatalf("capture indices = %v, want immutable value 1", fresh)
 	}
 }
