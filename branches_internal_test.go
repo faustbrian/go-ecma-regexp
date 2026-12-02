@@ -112,12 +112,13 @@ func TestParserInternalDefensiveBranches(t *testing.T) {
 	if parser.peek().kind != TokenEOF {
 		t.Fatal("peek() did not retain EOF")
 	}
-	if got := parser.syntax(
+	var syntaxErr *SyntaxError
+	if !errors.As(parser.syntax(
 		SyntaxUnexpectedToken,
 		Span{},
 		strings.Repeat("x", 200),
-	).(*SyntaxError).Message; len(got) != 160 {
-		t.Fatalf("bounded diagnostic length = %d", len(got))
+	), &syntaxErr) || len(syntaxErr.Message) != 160 {
+		t.Fatalf("bounded diagnostic = %v", syntaxErr)
 	}
 
 	if got := nodeLiteralRune(Node{

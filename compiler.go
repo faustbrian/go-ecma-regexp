@@ -351,6 +351,8 @@ func classSequenceMatches(node Node, value []uint16, flags Flags) bool {
 		return classSequenceMatches(node.children[0], value, flags) && !classSequenceMatches(node.children[1], value, flags)
 	case classOperationComplement:
 		return false
+	case classOperationNone:
+		// Other values need no handling here.
 	}
 	for _, candidate := range node.classStrings {
 		if equalUnits(candidate, value) {

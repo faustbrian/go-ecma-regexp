@@ -156,12 +156,12 @@ func TestTest262RegExpSemantics(t *testing.T) {
 	}
 
 	bridge := filepath.Join(t.TempDir(), "test262bridge")
-	build := exec.Command("go", "build", "-o", bridge, "./internal/cmd/test262bridge")
+	build := exec.CommandContext(t.Context(), "go", "build", "-o", bridge, "./internal/cmd/test262bridge")
 	if output, err := build.CombinedOutput(); err != nil {
 		t.Fatalf("build Test262 bridge: %v\n%s", err, output)
 	}
 
-	run := exec.Command("node", "scripts/test262-runner.cjs", root, bridge)
+	run := exec.CommandContext(t.Context(), "node", "scripts/test262-runner.cjs", root, bridge)
 	output, err := run.CombinedOutput()
 	if err != nil {
 		t.Fatalf("run Test262 semantics: %v\n%s", err, output)

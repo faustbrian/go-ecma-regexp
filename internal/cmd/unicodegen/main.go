@@ -179,12 +179,12 @@ func main() {
 
 func readFiles(archive *zip.Reader) map[string][]byte {
 	result := make(map[string][]byte)
-	for _, file := range archive.File {
+	for _, file := range archive.File { //nolint:nilaway // check exits the generator on any error, so the zip reader is non-nil.
 		reader, err := file.Open()
 		check(err)
 		contents, err := io.ReadAll(reader)
 		check(err)
-		check(reader.Close())
+		check(reader.Close()) //nolint:nilaway // check exits the generator on any error, so this value is non-nil.
 		result[file.Name] = contents
 	}
 	return result
@@ -216,7 +216,7 @@ func parseValueAliases(contents []byte) map[string]map[string]string {
 			canonical = fields[2]
 		}
 		for _, alias := range fields[1:] {
-			result[fields[0]][alias] = canonical
+			result[fields[0]][alias] = canonical //nolint:nilaway // the inner map for fields[0] is created just above when missing.
 		}
 	}
 	return result
@@ -387,7 +387,7 @@ func setBit(bits []uint64, codePoint rune, value bool) {
 	word := int(codePoint) / 64
 	mask := uint64(1) << (codePoint % 64)
 	if value {
-		bits[word] |= mask
+		bits[word] |= mask //nolint:nilaway // every bits table is cloned from scriptBits, which allocates one for each canonical script alias.
 	} else {
 		bits[word] &^= mask
 	}
@@ -397,7 +397,7 @@ func bitRanges(bits []uint64) []codeRange {
 	result := make([]codeRange, 0)
 	start := rune(-1)
 	for codePoint := rune(0); codePoint <= maxCodePoint; codePoint++ {
-		set := bits[int(codePoint)/64]&(uint64(1)<<(uint(codePoint)%64)) != 0
+		set := bits[int(codePoint)/64]&(uint64(1)<<(uint(codePoint)%64)) != 0 //nolint:nilaway // every bits table is cloned from scriptBits, which allocates one for each canonical script alias.
 		if set && start < 0 {
 			start = codePoint
 		} else if !set && start >= 0 {

@@ -106,6 +106,9 @@ func TestBitAndAliasHelpers(t *testing.T) {
 		t.Fatalf("bitRanges() = %#v", got)
 	}
 	cloned := cloneBits(map[string][]uint64{"x": bits})
+	if len(cloned["x"]) == 0 {
+		t.Fatal("cloneBits() dropped the slice")
+	}
 	cloned["x"][0] = 0
 	if bits[0] == 0 {
 		t.Fatal("cloneBits() retained source storage")

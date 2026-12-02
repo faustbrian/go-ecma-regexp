@@ -721,9 +721,9 @@ func codePointBeforeUnits(units []uint16, position int) (rune, int, bool) {
 		return 0, 0, false
 	}
 	if codePointWidthBefore(units, position) == 2 {
-		return utf16.DecodeRune(rune(units[position-2]), rune(units[position-1])), 2, true
+		return utf16.DecodeRune(rune(units[position-2]), rune(units[position-1])), 2, true //nolint:gosec // G602: a width of 2 requires position >= 2, and position <= len(units) is checked above.
 	}
-	return rune(units[position-1]), 1, true
+	return rune(units[position-1]), 1, true //nolint:gosec // G602: position is in 1..len(units) after the checks above.
 }
 
 func codePointWidthAt(units []uint16, position int) int {
@@ -746,7 +746,7 @@ func codePointWidthBefore(units []uint16, position int) int {
 	if position == 1 {
 		return 1
 	}
-	if isHighSurrogate(units[position-2]) && isLowSurrogate(units[position-1]) {
+	if isHighSurrogate(units[position-2]) && isLowSurrogate(units[position-1]) { //nolint:gosec // G602: position is in 2..len(units) after the checks above.
 		return 2
 	}
 	return 1
@@ -843,6 +843,8 @@ func classNodeMatches(node Node, char rune, flags Flags) bool {
 		return classNodeMatches(node.children[0], char, flags) && !classNodeMatches(node.children[1], char, flags)
 	case classOperationComplement:
 		return !classNodeMatches(node.children[0], char, flags)
+	case classOperationNone:
+		// Other values need no handling here.
 	}
 	for _, value := range node.classStrings {
 		if classStringMatches(value, char) {
@@ -935,6 +937,8 @@ func builtinMatches(builtin classBuiltin, char rune, ignoreCase, unicodeMode boo
 				return true
 			}
 		}
+	case classBuiltinNone:
+		// Other values need no handling here.
 	}
 
 	return false
