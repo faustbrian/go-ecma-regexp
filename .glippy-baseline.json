@@ -23,6 +23,41 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-background",
+      "path": "input.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "7dcad4c93c52f538d0c90bcbe2fa4dc4dcf6e82d8740fd457aa6f73939da75a9",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "input.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "fa6b21a7083605365562c4077dd0470b6b411a305a19356a7ce7765c4591e0a2",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "internal/cmd/test262bridge/main.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "55f8d7b59799085fb05a85b0e4cab8f2c92fabde83009292d70baf7f4a9dda04",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "internal/cmd/test262bridge/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "0627b525b6db8402a5f67f93c6abe13cc44572916c2cabe74bd8bf5d280005e0",
+      "count": 1
+    },
+    {
+      "rule_id": "lifecycle/no-process-control",
+      "path": "internal/cmd/unicodegen/main.go",
+      "message_key": "noprocesscontrol",
+      "source_fingerprint": "083a500481c73af053775c1ad8ce1fcb0dcf38f56bffc97c8fed1b5eef54c23b",
+      "count": 1
+    },
+    {
       "rule_id": "nil-flow",
       "path": "internal/cmd/unicodegen/main.go",
       "message_key": "nil-map-write",
@@ -34,6 +69,20 @@
       "path": "internal/cmd/unicodegen/main.go",
       "message_key": "nil-map-write",
       "source_fingerprint": "bab52cae275e8d47f140d6539e1de527559ac18f007d99ce22c940d0a868cf80",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-background",
+      "path": "matcher.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "c96060730a01b48bda3d0af100a7ba245d39a67efda30fca05a11d0fc4555132",
+      "count": 1
+    },
+    {
+      "rule_id": "context/no-stored-context",
+      "path": "matcher.go",
+      "message_key": "nostoredcontext",
+      "source_fingerprint": "ed3436d4a8b2f29bdbd223ded0ec2da322f39509cde844647ff725d039543ae6",
       "count": 1
     }
   ]
