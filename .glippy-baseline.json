@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-context",
+      "path": "execution_cancellation_diagnostic_test.go",
+      "message_key": "nil-context",
+      "source_fingerprint": "45be4b266c075ecfe7380bb796de79018a4c7bbc53bc580973fa1c3b6de7dd59",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "execution_cancellation_diagnostic_test.go",
+      "message_key": "nil-dereference",
+      "source_fingerprint": "6a4f5ab9abedf4735438dc08b8e637258d789335506e4be903addb37cdc081d3",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "hardening_test.go",
+      "message_key": "nil-field-access",
+      "source_fingerprint": "3e04b1f82849346d8f044a2c9544ba1b000507127af74fad18e32f140027af6a",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "internal/cmd/unicodegen/main.go",
+      "message_key": "nil-map-write",
+      "source_fingerprint": "441e45e211069c996aeeb4445d243372f417bdf4425606d3df3016d6c5f42393",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "internal/cmd/unicodegen/main.go",
+      "message_key": "nil-map-write",
+      "source_fingerprint": "bab52cae275e8d47f140d6539e1de527559ac18f007d99ce22c940d0a868cf80",
+      "count": 1
+    }
+  ]
+}
