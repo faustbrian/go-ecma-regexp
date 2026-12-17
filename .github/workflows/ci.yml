@@ -26,8 +26,12 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version-file: .go-version
-      # The JavaScript differential tests need at least two engines; the
-      # runner provides Node, and this adds the Deno version golib pinned.
+      # The JavaScript differential tests need at least two engines that
+      # support current RegExp syntax: the Node and Deno versions
+      # go-library-tools provided.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.21.0
       - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
         with:
           deno-version: 2.9.3
