@@ -112,22 +112,17 @@ set.
 - [Security reporting](SECURITY.md)
 - [Changelog](CHANGELOG.md)
 
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Domain utilities family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).
-
 ## Development gates
 
 ```sh
 go test ./...
 ```
 
-`make check` and `make ci` use bounded local checks with the pinned public
-verifier declared in `.golib.yaml`; `make check-full` retains explicit full
-assurance. Ordinary tests run fuzz seeds, not active exploration, and do not
-prove external Test262 or release interoperability when their peers are absent.
-See [contributor verification](CONTRIBUTING.md#verification) for focused fuzzing,
-optional local mutation and selected conformance/release requirements.
+Run `scripts/check.sh` for the same checks CI runs. Ordinary tests run fuzz
+seeds, not active exploration, and do not prove external Test262 or release
+interoperability when their peers are absent.
+See [contributor verification](CONTRIBUTING.md#verification) for focused fuzzing
+and the conformance and interoperability checks.
 
 The package uses no `unsafe`, hidden workers, or global mutable caches. A
 compiled `Program` is immutable and concurrency-safe. Stateful `Session`

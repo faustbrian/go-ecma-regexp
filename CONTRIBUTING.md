@@ -4,7 +4,7 @@
 
 1. Read [`AGENTS.md`](AGENTS.md) and the affected module's docs.
 2. Run standalone `go test ./...` or a focused affected-package test.
-3. Identify owned dependencies and reverse dependants in `modules.json`.
+3. Identify direct consumers of any changed public contract.
 4. Preserve unrelated work and generated/corpus provenance.
 
 ## Changes
@@ -25,8 +25,7 @@ and complete the Specification Decisions section of the pull request template.
 An unresolved interpretation or stale source pin is release-blocking; peer
 behavior cannot silently select policy.
 
-Full scheduled and release mutation gates must finish with zero surviving viable
-mutants. Local mutation is optional, not a universal contribution prerequisite.
+Mutation testing is optional and developer-local, not a PR prerequisite.
 
 Do not add package-local workflows, permanent replacements, machine-specific
 paths, bypass flags, broad mutation exclusions, or aggregate quality metrics
@@ -42,56 +41,44 @@ JavaScript differential tests use available engines and skip without enough
 peers. Hosted replacement diagnostics are separate selected assertions, not
 proof supplied by an ordinary local test run.
 
-With the checksum-pinned public verifier selected by `.golib.yaml`, use:
+`scripts/check.sh` runs the same checks as CI: `go vet`, `go test -race`, the
+glippy lint configured in `.glippy.toml`, govulncheck and gosec. Tool versions
+are pinned in `tools/go.mod`, so the Go toolchain is the only prerequisite.
+Run one step with `scripts/check.sh test` (or `vet`, `lint`, `vuln`, `gosec`).
+`API_BASE=<commit> scripts/check.sh api` fails on incompatible API changes
+since that commit; CI runs it against the pull request's base.
 
-```bash
-make inventory
-make check
-make ci
-```
-
-Both Make routes use bounded local checks; the module declares no services or
-test tags. Base-free local checks run deterministic fuzz seeds/corpora;
-changed-source CI selects bounded active smoke for causally affected targets.
-Ordinary CI consumes the public verifier binary. One existing race assertion
-checks shared immutable programs through a synchronized caller-owned cache:
-32 joined workers perform 100 finite matches each and assert the matched value.
-It runs once with a two-minute timeout, not a repeated stress campaign.
-Stateful sessions remain caller-owned and require external synchronization.
-
-Short active exploration selects one target; optional local mutation selects
-one package:
+CI also repeats the leak assertion ten times, and runs
+`scripts/check-safety.sh`, `scripts/check-docs.sh`, the pinned Test262 corpus
+with provenance (`scripts/run-test262.sh all`), the Node.js and Bun
+differential (`scripts/run-differential.sh`, which downloads checksum-pinned
+peers) and a short fuzz smoke for each of the four native fuzz targets. For
+longer local exploration, select one target:
 
 ```bash
 GOMAXPROCS=2 go test -run '^$' -fuzz '^FuzzCompileAndMatch$' -fuzztime=2s -parallel=1 -timeout=2m .
-golib mutation --module . --package .
 ```
 
-`make specification-check` validates the register offline;
-`make specification-check-online` explicitly refreshes reviewed source digests.
-`make check-full` retains online specification validation, hostile execution,
-the ten-count leak assertion, all four native fuzz budgets, Test262/provenance,
-documentation and benchmarks. Full interoperability retains Deno 2.9.3 and the
-pinned V8/JavaScriptCore peer requirements, download checksums and cleanup.
 Parser, matching, replacement, cancellation and limit changes retain their
 affected fixtures and conformance; public API changes retain compatibility and
-direct-consumer checks. Release qualification remains
-`golib release dry-run --module .`. Select full campaigns for their risk or
-release boundary. Report unavailable, skipped and failed checks honestly; local
-tests are not external-corpus, hosted diagnostic or public-release qualification.
+direct-consumer checks. Report unavailable, skipped and failed checks honestly;
+local tests are not external-corpus or hosted diagnostic qualification.
+
+glippy accepts the existing findings recorded in `.glippy-baseline.json`; new
+findings fail. Fix a finding, or suppress it inline with
+`//glippy:ignore <rule> <reason>`. Regenerate the baseline after fixing
+findings with:
+
+```bash
+GOWORK=off go tool -modfile=tools/go.mod glippy lint --config=.glippy.toml --generate-baseline=.glippy-baseline.json ./...
+```
+
+Secret scanning runs gitleaks with `.gitleaks.toml`. Reviewed false positives
+go in `.gitleaksignore` as exact finding fingerprints.
 
 ## Adding A Module
 
 Follow [repository structure policy](AGENTS.md#repository-structure). New modules
-require an explicit purpose, ownership boundary, dependency review, package
-catalog entry, full quality gates, documentation, changelog, license, security
-policy, compatibility plan, and release dry-run.
-
-## Source Documentation
-
-Install the checksum-pinned public verifier declared in `.golib.yaml`.
-`make source-docs-check` validates objective Go comment, marker, link and
-generated-producer structure; `make check`, `make check-full` and `make ci`
-require it before their existing checks. Shared CI runs the same strict
-contract and includes its result in Required. This is structural enforcement,
-not a substitute for source-truth review or behavioral verification.
+require an explicit purpose, ownership boundary, dependency review, full
+quality gates, documentation, changelog, license, security policy and
+compatibility plan.

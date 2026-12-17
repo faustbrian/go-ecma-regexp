@@ -45,12 +45,11 @@ Execution is synchronous. The package creates no timeout goroutine, uses no
 `unsafe`, and maintains no global mutable cache. Applications may add a
 caller-owned bounded cache of immutable `Program` values.
 
-The explicit `make check-full` test operation exercises catastrophic
-backtracking, zero-width loops, capture and replacement growth, nested
-assertions, Unicode sets and malformed UTF-8. It retains the ten-count
-goroutine/retained-heap leak assertion. Bounded `make check` selects the existing
-immutable-program/caller-owned-cache race assertion once with a two-minute
-timeout. See [contributor verification](../CONTRIBUTING.md#verification) for
+The hostile-execution tests exercise catastrophic backtracking, zero-width
+loops, capture and replacement growth, nested assertions, Unicode sets and
+malformed UTF-8. CI repeats the goroutine/retained-heap leak assertion ten
+times and runs the immutable-program/caller-owned-cache race assertion with the
+race detector. See [contributor verification](../CONTRIBUTING.md#verification) for
 deterministic seeds versus active fuzzing and the full qualification boundary.
 
 Default limits are starting points, not universal safety policy. Lower them for
