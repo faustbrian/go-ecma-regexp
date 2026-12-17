@@ -17,6 +17,13 @@ and this project uses semantic versioning.
 
 ### Changed
 
+- Run CI with this repository's own `scripts/check.sh` and standard tools
+  pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy, govulncheck,
+  gosec, gitleaks and apidiff, plus the existing safety, documentation,
+  Test262 and differential scripts. The repository no longer depends on
+  go-library-tools; `.golib.yaml`, `modules.json`, `packages.json`, the
+  Makefiles, the cspell setup, the API text baseline and the `.verification`
+  evidence are removed.
 - List every token kind, class operation and class builtin explicitly in the
   parser, compiler and matcher switches for the Golib lint floor. Parsing
   and matching results are unchanged.

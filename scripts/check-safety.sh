@@ -12,8 +12,6 @@ files="${task}/go-files"
 if ! find "${root}" \
 	\( \
 		-path "${root}/.git" -o \
-		-path "${root}/.golib-tooling" -o \
-		-path "${root}/.verification" -o \
 		-name '.*' -o \
 		-name '_*' -o \
 		-name 'testdata' -o \

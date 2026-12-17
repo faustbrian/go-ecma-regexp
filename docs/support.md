@@ -51,7 +51,7 @@ The owned interoperability operation provisions checksum-pinned Node 24.4.1
 families before comparing the existing vectors and maintained Go peers.
 It also compares Deno 2.9.3 when present. Ordinary suite runs retain their
 available-runtime comparisons; they alone are not release-family evidence.
-Run `make -f verification/package.mk interoperability` from the repository
+Run `scripts/run-differential.sh` from the repository
 root for this same gate. The peers are test-only and never runtime dependencies.
 
 The October 1, 2026 monitoring review found the ECMA release page still
